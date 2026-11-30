@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+}
+
+group = 'com.leonardobishop.quests'
+version = '3.12-sealife'
+
+sourceCompatibility = '1.8'
+targetCompatibility = '1.8'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+    maven { url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/' }
+    maven { url = 'https://oss.sonatype.org/content/groups/public/' }
+    maven { url = 'https://libraries.minecraft.net/' }
+}
+
+// libs/ (non versionné) doit contenir :
+//   Quests-3.12.jar  -> le jar original de Quests 3.12 (LMBishop)
+//   WorldGuard.jar   -> WorldGuard 6.x
+//   WorldEdit.jar    -> WorldEdit 6.x
+def questsOriginal = file('libs/Quests-3.12.jar')
+
+dependencies {
+    compileOnly 'org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT'
+    compileOnly 'com.mojang:authlib:1.5.21'
+    compileOnly fileTree(dir: 'libs', include: ['*.jar'])
+}
+
+processResources {
+    filteringCharset = 'UTF-8'
+}
+
+// Le jar final = jar original de Quests + les classes patchées (qui remplacent les originales)
+jar {
+    archiveBaseName.set('Quests')
+    archiveClassifier.set('')
+    archiveVersion.set('3.12-Sealife')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from(zipTree(questsOriginal)) {
+        exclude { details ->
+            def path = details.path
+            path.endsWith('.class') && file("src/main/java/${path.replace('.class', '.java')}").exists()
+        }
+    }
+}
