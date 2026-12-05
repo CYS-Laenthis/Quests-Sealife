@@ -88,6 +88,10 @@ gui:
 
 Tous les items configurables de Quests acceptent `type: "hdb-<id>"` (icônes de quêtes, boutons, éléments custom). Si HeadDatabase est absent ou pas encore chargé, une tête par défaut est utilisée.
 
+<h3>🤖 Fake-players ignorés</h3>
+
+Les joueurs portant la métadonnée Bukkit **`fake-player`** sont totalement ignorés par Quests : aucun chargement, aucune sauvegarde, donc **aucun fichier playerdata créé** pour eux. La métadonnée doit être posée au plus tard 1 tick après la connexion.
+
 <h3>🐛 Correction</h3>
 
 Les `custom-elements` avec un item `display` n'étaient jamais ajoutés au menu des catégories (bug du code d'origine) : ils s'affichent maintenant correctement.
@@ -139,6 +143,7 @@ gradle build
 | `bukkit/tasktype/BukkitTaskTypeManager` | Enregistrement des nouvelles tâches WorldGuard |
 | `bukkit/tasktype/type/dependent/WorldGuardRegionTaskType` | Nouvelle tâche `worldguardregion` |
 | `bukkit/tasktype/type/dependent/MobkillingRegionTaskType` | Nouvelle tâche `mobkillingregion` |
+| `common/player/QPlayerManager` | Ignore les joueurs avec la métadonnée `fake-player` (pas de playerdata) |
 
 <br>
 
